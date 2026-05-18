@@ -156,27 +156,28 @@ export default function App() {
             src={IMAGES[0]}
             alt="Wesele Fantazja"
             className="w-full h-full object-cover"
+            fetchPriority="high"
           />
         </motion.div>
 
         <WeddingArch className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90%] max-w-4xl text-brand-gold opacity-10 pointer-events-none" />
         
-        {/* Petals fall */}
-        {[...Array(12)].map((_, i) => (
+        {/* Petals fall - optimized count */}
+        {[...Array(8)].map((_, i) => (
           <motion.div
             key={i}
-            className="absolute w-3 h-3 bg-brand-pink-pale rounded-full blur-[1px] pointer-events-none"
+            className="absolute w-2 h-2 bg-brand-pink-pale rounded-full blur-[1px] pointer-events-none"
             initial={{ y: -20, x: Math.random() * 1920, opacity: 0 }}
             animate={{
               y: 1000,
-              x: (Math.random() * 1920) + Math.sin(i) * 100,
+              x: (Math.random() * 1920) + Math.sin(i) * 50,
               rotate: 360,
               opacity: [0, 0.6, 0.6, 0],
             }}
             transition={{
-              duration: 10 + Math.random() * 5,
+              duration: 12 + Math.random() * 6,
               repeat: Infinity,
-              delay: i * 1.5,
+              delay: i * 2,
               ease: "linear",
             }}
           />
@@ -260,6 +261,7 @@ export default function App() {
               src={IMAGES[1]}
               alt="Sala Fantazja"
               className="relative z-10 w-full rounded-lg shadow-2xl"
+              loading="lazy"
             />
             <div className="absolute -bottom-10 -right-10 bg-white p-8 shadow-xl hidden lg:block z-20">
               <Monogram />
@@ -362,6 +364,7 @@ export default function App() {
                     src={img}
                     alt={`Fantazja Galeria ${i}`}
                     className="w-full h-full object-cover grayscale-[50%] group-hover:grayscale-0 group-hover:scale-110 transition-all duration-700"
+                    loading="lazy"
                  />
                  <div className="absolute inset-0 bg-brand-dark/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-4">
                     <InterlockingRings className="text-white w-12 opacity-50" />
