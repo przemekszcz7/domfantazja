@@ -1,0 +1,6 @@
+{
+  "name": "Dom Weselny Fantazja",
+  "description": "Ekskluzywny dom weselny w Kowalowie Dolnym. Organizacja wesel, komunii, urodzin i innych uroczystości.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
